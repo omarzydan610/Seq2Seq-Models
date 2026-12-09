@@ -41,7 +41,7 @@ Your model only needs to follow the interface below to work with all of it.
 
 ## 1. Data setup
 
-Download the Drive folder and put it next to the notebook like this:
+The data is already in the repo, so there's nothing to download:
 
 ```
 Lab3/
@@ -52,7 +52,14 @@ Lab3/
     └── tokenizer_en/
 ```
 
-On Colab, change `DATA_PATH`, `FR_TOKENIZER_PATH` and `EN_TOKENIZER_PATH` in the Settings cell.
+On Colab, clone the repo, or change `DATA_PATH`, `FR_TOKENIZER_PATH` and `EN_TOKENIZER_PATH` in the Settings cell.
+
+What the data looks like:
+- **Size:** 8,701 train, 485 validation and 486 test sentence pairs.
+- **Vocab:** 3,200 tokens for each language. Special ids are the same in both: `<s>` = 1, `</s>` = 2, `<pad>` = 3.
+- **Text is already cleaned:** lowercase, no accents, no apostrophes, only `a-z` and `. ! ?` split by spaces, e.g. `il n est plus ce qu il etait .`
+  `translate()` cleans typed input the same way with `clean_french()`.
+- **Decoding:** the tokenizers mark each word start with `▁` and have no decoder. Use `ids_to_english(ids)` to get text, **not** `en_tok.decode` (it leaves the `▁` in).
 
 ## 2. Variables you can use
 

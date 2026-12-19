@@ -15,7 +15,7 @@ Your model only needs to follow the interface below to work with all of it.
 - BLEU on the test set and the final comparison table.
 - Live demo for the discussion.
 
-### Person 2: Transformer model
+### Person 2: Transformer model (implemented in section 11 of `lab3.ipynb`)
 - Embedding layer: token embeddings plus learned positional embeddings.
 - Vectorized multi-head attention with padding masks and a causal mask. It covers encoder self-attention, decoder causal self-attention and cross-attention. `nn.MultiheadAttention` and `F.scaled_dot_product_attention` are not allowed.
 - Encoder layer and decoder layer, built from feed-forward, residual connections and LayerNorm.
@@ -156,3 +156,19 @@ live_demo(model)
 **Hyperparameter experiments:** give every run its own name so the checkpoints don't overwrite each other, e.g. `train(model, "transformer_h64", ...)`. Record the best validation loss and the BLEU of each run for the report.
 
 `DummyModel` in section 10 is a small working example of this interface.
+
+## 7. Reproducing the Transformer results
+
+Run sections 1–9 for the shared functions, then section 11. The dummy model in section 10 is optional. Section 11 checks causality, padding, shared weights and reuse of encoder outputs before training.
+
+Section 11.4 runs all three configurations. It resumes each run from its last checkpoint if available. Completed runs skip training and recompute validation BLEU with the best weights.
+
+| Run | Change from the baseline |
+|---|---|
+| `transformer` | Baseline with hidden size 32, feed-forward size 128 and four heads |
+| `transformer_h64` | Increase hidden size to 64 |
+| `transformer_heads2` | Reduce the head count to two |
+
+Section 11.5 selects the model with the highest validation BLEU and computes test BLEU. Section 12.5 plots its attention. Section 14 starts an interactive translation prompt. Enter an empty line to finish, or skip that section for unattended runs.
+
+Git ignores checkpoints. To skip training on Colab, upload both `_best.pt` and `_last.pt` files for each run to `checkpoints/` before running section 11.4.
